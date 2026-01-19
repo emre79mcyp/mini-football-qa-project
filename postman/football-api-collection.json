@@ -1,0 +1,152 @@
+{
+    "info": {
+        "name": "Football Fan Platform API",
+        "_postman_id": "b12f8f4c-qa-football-001",
+        "description": "API tests for football fan engagement platform (content, stats, ticketing, stadium data)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Content",
+            "item": [
+                {
+                    "name": "Get News Feed",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/content/news",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["content", "news"]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Response is an array', function () {",
+                                    "    pm.expect(pm.response.json()).to.be.an('array');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Match Stats",
+            "item": [
+                {
+                    "name": "Get Match Stats",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/stats/match/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["stats", "match", "1"]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Match stats fields exist', function () {",
+                                    "    const json = pm.response.json();",
+                                    "    pm.expect(json).to.have.property('matchId');",
+                                    "    pm.expect(json).to.have.property('homeScore');",
+                                    "    pm.expect(json).to.have.property('awayScore');",
+                                    "    pm.expect(json).to.have.property('status');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Ticketing",
+            "item": [
+                {
+                    "name": "Get Ticket Availability",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/tickets/match/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["tickets", "match", "1"]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Tickets array returned', function () {",
+                                    "    pm.expect(pm.response.json()).to.be.an('array');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Stadium Data",
+            "item": [
+                {
+                    "name": "Get Stadium Live Data",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/stadium/live/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["stadium", "live", "1"]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Stadium data fields exist', function () {",
+                                    "    const json = pm.response.json();",
+                                    "    pm.expect(json).to.have.property('stadiumId');",
+                                    "    pm.expect(json).to.have.property('attendance');",
+                                    "    pm.expect(json).to.have.property('lastUpdated');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:5000",
+            "type": "string"
+        }
+    ]
+}

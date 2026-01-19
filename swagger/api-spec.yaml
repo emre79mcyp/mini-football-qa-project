@@ -1,0 +1,148 @@
+openapi: 3.0.3
+info:
+    title: Football Fan Platform API
+    description: API specification for content, match stats, ticketing, and stadium data
+    version: 1.0.0
+servers:
+    - url: http://localhost:5000
+      description: Local development server
+paths:
+    /content/news:
+        get:
+            summary: Get latest news feed
+            tags:
+                - Content
+            responses:
+                '200':
+                    description: Array of news items
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    type: object
+                                    properties:
+                                        id:
+                                            type: integer
+                                            example: 101
+                                        title:
+                                            type: string
+                                            example: 'Team A wins derby!'
+                                        timestamp:
+                                            type: string
+                                            format: date-time
+                                            example: '2026-01-16T12:00:00Z'
+
+    /stats/match/{matchId}:
+        get:
+            summary: Get match statistics
+            tags:
+                - Stats
+            parameters:
+                - in: path
+                  name: matchId
+                  schema:
+                      type: integer
+                  required: true
+                  description: Match ID
+            responses:
+                '200':
+                    description: Match statistics
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    matchId:
+                                        type: integer
+                                        example: 1
+                                    homeTeam:
+                                        type: string
+                                        example: 'Team A'
+                                    awayTeam:
+                                        type: string
+                                        example: 'Team B'
+                                    homeScore:
+                                        type: integer
+                                        example: 2
+                                    awayScore:
+                                        type: integer
+                                        example: 1
+                                    status:
+                                        type: string
+                                        example: 'LIVE'
+
+    /tickets/match/{matchId}:
+        get:
+            summary: Get ticket availability for a match
+            tags:
+                - Ticketing
+            parameters:
+                - in: path
+                  name: matchId
+                  schema:
+                      type: integer
+                  required: true
+                  description: Match ID
+            responses:
+                '200':
+                    description: Array of available tickets
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    type: object
+                                    properties:
+                                        ticketId:
+                                            type: integer
+                                            example: 555
+                                        section:
+                                            type: string
+                                            example: 'North Stand'
+                                        row:
+                                            type: string
+                                            example: 'A'
+                                        seat:
+                                            type: string
+                                            example: '12'
+                                        price:
+                                            type: number
+                                            example: 120.0
+                                        status:
+                                            type: string
+                                            example: 'AVAILABLE'
+
+    /stadium/live/{stadiumId}:
+        get:
+            summary: Get live stadium data
+            tags:
+                - Stadium
+            parameters:
+                - in: path
+                  name: stadiumId
+                  schema:
+                      type: integer
+                  required: true
+                  description: Stadium ID
+            responses:
+                '200':
+                    description: Current stadium status
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    stadiumId:
+                                        type: integer
+                                        example: 1
+                                    name:
+                                        type: string
+                                        example: 'National Stadium'
+                                    attendance:
+                                        type: integer
+                                        example: 45000
+                                    lastUpdated:
+                                        type: string
+                                        format: date-time
+                                        example: '2026-01-16T18:30:00Z'

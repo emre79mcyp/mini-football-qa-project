@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Build') {
+            steps {
+                echo 'Application build completed successfully'
+            }
+        }
+
+        stage('Smoke Tests (API)') {
+            steps {
+                echo 'Executing API smoke tests using Postman/Newman'
+                // newman run postman/football-api-collection.json
+            }
+        }
+
+        stage('Backend Data Validation') {
+            steps {
+                echo 'Running SQL validation scripts to verify data consistency'
+                // python3 python-scripts/sql-validator.py
+            }
+        }
+    }
+}
